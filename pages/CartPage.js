@@ -19,7 +19,11 @@ export class CartPage {
 
   async removeProduct(name) {
     // BEGIN
-    const row = this.page.getByRole('row', { name: new RegExp(name) });
+    const row = this.page
+      .locator('div, li, tr')
+      .filter({ hasText: name })
+      .filter({ has: this.page.getByRole('button', { name: 'Delete' }) })
+      .last();
     await row.getByRole('button', { name: 'Delete' }).click();
     // END
   }

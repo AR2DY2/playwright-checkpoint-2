@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { CartPage } from '../pages/CartPage.js';
 
+const getCartRow = (page, name) => page
+  .locator('div, li, tr')
+  .filter({ hasText: name })
+  .filter({ has: page.getByRole('button', { name: 'Delete' }) })
+  .last();
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
@@ -11,7 +17,7 @@ test('Задание 1', async ({ page }) => {
   await model.addProduct('Red Lipstick');
   await page.getByRole('link', { name: /Cart/ }).click();
 
-  const productRow = page.getByRole('row', { name: /Red Lipstick/ });
+  const productRow = getCartRow(page, 'Red Lipstick');
   await expect(productRow).toBeVisible();
   // END
 });
@@ -34,9 +40,8 @@ test('Задание 3', async ({ page }) => {
   await model.addProduct('Apple');
 
   await model.open();
-  const lipstickRow = page.getByRole('row', { name: /Red Lipstick/ });
-  const appleRow = page.getByRole('row', { name: /Apple/ });
-
+  const lipstickRow = getCartRow(page, 'Red Lipstick');
+  const appleRow = getCartRow(page, 'Apple');
   await expect(lipstickRow).toBeVisible();
   await expect(appleRow).toBeVisible();
 
@@ -51,14 +56,11 @@ test('Задание 4', async ({ page }) => {
   // BEGIN
   await model.addProduct('Red Lipstick');
   await page.goto('/');
-
   await model.addProduct('Apple');
 
-
   await model.open();
-  const lipstickRow = page.getByRole('row', { name: /Red Lipstick/ });
-  const appleRow = page.getByRole('row', { name: /Apple/ });
-
+  const lipstickRow = getCartRow(page, 'Red Lipstick');
+  const appleRow = getCartRow(page, 'Apple');
   await expect(lipstickRow).toBeVisible();
   await expect(appleRow).toBeVisible();
 
